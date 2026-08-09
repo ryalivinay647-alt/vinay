@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MarketX - Sign In</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <!-- ================= LEFT SIDE ================= -->
+
+        <section class="left-panel">
+
+            <div class="overlay"></div>
+
+            <div class="left-content">
+
+                <div class="headline">
+                    Look first / <span>Then leap.</span>
+                </div>
+
+                <p class="subtitle">
+                    Make smarter moves in the markets.
+                </p>
+
+                <p class="description">
+                    Analyze. Plan. Trade. Grow.
+                </p>
+
+                <!-- Features -->
+
+                <div class="features">
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            📈
+                        </div>
+
+                        <h3>Advanced Charts</h3>
+
+                        <p>
+                            Powerful tools to analyze
+                            markets in depth.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            ⚡
+                        </div>
+
+                        <h3>Real-time Data</h3>
+
+                        <p>
+                            Live market data with
+                            instant updates.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            💼
+                        </div>
+
+                        <h3>Paper Trading</h3>
+
+                        <p>
+                            Practice strategies using
+                            virtual money.
+                        </p>
+
+                    </div>
+
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            🛡️
+                        </div>
+
+                        <h3>Secure & Reliable</h3>
+
+                        <p>
+                            Secure authentication
+                            for your account.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RIGHT SIDE ================= -->
+
+        <section class="right-panel">
+
+            <!-- Close button -->
+
+            <button class="close-btn" onclick="closeLogin()">
+                ×
+            </button>
+
+
+            <div class="login-box">
+
+                <!-- Logo -->
+
+                <div class="logo">
+
+                    <div class="logo-icon">
+                        📊
+                    </div>
+
+                    <span>Market<span class="logo-green">X</span></span>
+
+                </div>
+
+                <div class="tagline">
+                    Analyze. Trade. Grow.
+                </div>
+
+
+                <h1>
+                    Sign in
+                </h1>
+
+
+                <!-- Google -->
+
+                <button class="google-btn" onclick="googleLogin()">
+
+                    <span class="google-icon">
+                        G
+                    </span>
+
+                    Continue with Google
+
+                </button>
+
+
+                <!-- Social buttons -->
+
+                <div class="social-buttons">
+
+                    <button onclick="socialLogin('Facebook')">
+                        f
+                    </button>
+
+                    <button onclick="socialLogin('X')">
+                        𝕏
+                    </button>
+
+                    <button onclick="socialLogin('Yahoo')">
+                        Y!
+                    </button>
+
+                    <button onclick="socialLogin('Apple')">
+                        
+                    </button>
+
+                    <button onclick="socialLogin('LinkedIn')">
+                        in
+                    </button>
+
+                </div>
+
+
+                <!-- Divider -->
+
+                <div class="divider">
+
+                    <span></span>
+
+                    <p>or</p>
+
+                    <span></span>
+
+                </div>
+
+
+                <!-- Login Form -->
+
+                <form id="loginForm">
+
+                    <!-- Email -->
+
+                    <div class="input-group">
+
+                        <span class="input-icon">
+                            ✉
+                        </span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Email address"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Password -->
+
+                    <div class="input-group">
+
+                        
+                            
+                        </span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="eye-btn"
+                            onclick="togglePassword()"
+                        >
+                            👁
+                        </button>
+
+                    </div>
+
+
+                    <!-- Remember -->
+
+                    <div class="login-options">
+
+                        <label>
+
+                            <input
+                                type="checkbox"
+                                id="remember"
+                            >
+
+                            <span>
+                                Remember me
+                            </span>
+
+                        </label>
+
+
+                        <a href="#" onclick="forgotPassword()">
+                            Forgot password?
+                        </a>
+
+                    </div>
+
+
+                    <!-- Login -->
+
+                    <button
+                        type="submit"
+                        class="login-btn"
+                    >
+
+                        <span>
+                            Sign in
+                        </span>
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </button>
+
+                </form>
+
+
+                <!-- Signup -->
+
+                <p class="signup">
+
+                    Don't have an account?
+
+                    <a
+                        href="#"
+                        onclick="signup()"
+                    >
+                        Sign up
+                    </a>
+
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
