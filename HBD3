@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Krishna Blessing 💙</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: Georgia, serif;
+      color: white;
+      background:
+        radial-gradient(circle at top, #174c78, transparent 40%),
+        linear-gradient(135deg, #020024, #071952, #0b666a);
+    }
+
+    /* Stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #bba945;
+      border-radius: 50%;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from {
+        opacity: .15;
+        transform: scale(.5);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.8);
+        box-shadow: 0 0 12px #ffd700;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 35px 20px;
+    }
+
+    .om {
+      font-size: 42px;
+      color: #ffd700;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      to {
+        text-shadow:
+          0 0 10px #ffd700,
+          0 0 30px #ff9800;
+      }
+    }
+
+    h1 {
+      margin: 15px 0 8px;
+      font-size: clamp(32px, 7vw, 65px);
+      color: #ffd700;
+      text-shadow: 0 0 20px rgba(255, 215, 0, .5);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .subtitle {
+      color: #d8ffff;
+      font-size: 18px;
+      margin-bottom: 28px;
+    }
+
+    .photos {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .photo {
+      width: 230px;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 25px;
+      border: 3px solid #ffd700;
+      box-shadow:
+        0 0 20px rgba(255,215,0,.45),
+        0 15px 35px rgba(0,0,0,.4);
+      transition: .4s;
+    }
+
+    .photo:hover {
+      transform: scale(1.06) rotate(2deg);
+      box-shadow: 0 0 40px #ffd700;
+    }
+
+    .message {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 25px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,215,0,.35);
+      line-height: 1.8;
+      font-size: 18px;
+    }
+
+    button {
+      border: 2px solid #ffd700;
+      background: linear-gradient(45deg, #ffd700, #ff9800);
+      color: #082032;
+      font-size: 17px;
+      font-weight: bold;
+      padding: 13px 25px;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(255, 215, 0, .4);
+      transition: .3s;
+    }
+
+    button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 30px #ffd700;
+    }
+
+    .feather {
+      position: fixed;
+      top: -80px;
+      font-size: 32px;
+      z-index: 1;
+      animation: falling linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes falling {
+      to {
+        transform: translateY(115vh) rotate(500deg);
+        opacity: .15;
+      }
+    }
+
+    footer {
+      margin-top: 25px;
+      color: #a9eeee;
+    }
+
+    /* =========================================================
+       YOUR EXISTING CSS
+       Keep all your current CSS above this point.
+       ========================================================= */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* ... your existing CSS ... */
+
+
+    footer {
+        margin-top: 25px;
+        color: #a9eeee;
+    }
+
+
+    /* =========================================================
+       🔄 KRISHNA 3D FLIP CARD
+       
+       IMPORTANT:
+       Add everything from here ↓
+       to the bottom of your <style> section.
+       ========================================================= */
+
+
+    /* ---------------------------------------------------------
+       1️⃣ FLIP CARD SIZE
+       
+       This controls the size of your Krishna photo.
+       Your original photo was:
+       width  = 230px
+       height = 290px
+
+       So we keep the SAME size.
+       --------------------------------------------------------- */
+
+    .flip-card {
+        width: 230px;
+        height: 290px;
+
+        /* Creates the 3D depth effect */
+        perspective: 1200px;
+
+        /* Shows the hand cursor when you hover */
+        cursor: pointer;
+    }
+
+
+    /* ---------------------------------------------------------
+       2️⃣ INNER CARD
+       
+       This contains BOTH:
+       - Front (Krishna image)
+       - Back (message)
+
+       transform-style: preserve-3d
+       allows the card to rotate in 3D.
+       --------------------------------------------------------- */
+
+    .flip-card-inner {
+        width: 100%;
+        height: 100%;
+
+        position: relative;
+
+        /* Enables 3D space */
+        transform-style: preserve-3d;
+
+        /* Flip animation speed */
+        transition: transform 0.9s ease;
+    }
+
+
+    /* ---------------------------------------------------------
+       3️⃣ WHEN CARD IS CLICKED
+       
+       JavaScript adds the class:
+       
+       "flipped"
+
+       Then this CSS rotates the card 180 degrees.
+       --------------------------------------------------------- */
+
+    .flip-card.flipped .flip-card-inner {
+
+        /* Rotate card horizontally */
+        transform: rotateY(180deg);
+    }
+
+
+    /* ---------------------------------------------------------
+       4️⃣ FRONT AND BACK
+       
+       Both sides must occupy exactly the same position.
+       --------------------------------------------------------- */
+
+    .flip-card-front,
+    .flip-card-back {
+
+        position: absolute;
+
+        /* Same size as the card */
+        width: 100%;
+        height: 100%;
+
+        /* Put both sides at the same position */
+        top: 0;
+        left: 0;
+
+        /* Same rounded corners as your original image */
+        border-radius: 25px;
+
+        /* Prevent content from coming outside */
+        overflow: hidden;
+
+        /* Hide the backside when looking at the front */
+        backface-visibility: hidden;
+
+        /* Required for some browsers */
+        -webkit-backface-visibility: hidden;
+    }
+
+
+    /* =========================================================
+       🖼️ 5️⃣ FRONT SIDE — KRISHNA IMAGE
+       ========================================================= */
+
+    .flip-card-front {
+
+        /* Golden border */
+        border: 3px solid #ffd700;
+
+        /* Golden glowing effect */
+        box-shadow:
+            0 0 20px rgba(255,215,0,.45),
+            0 15px 35px rgba(0,0,0,.4);
+    }
+
+
+    /* ---------------------------------------------------------
+       6️⃣ KRISHNA IMAGE
+       
+       This makes the image fill the card.
+       --------------------------------------------------------- */
+
+    .flip-card-front img {
+
+        /* Fill the card horizontally */
+        width: 100%;
+
+        /* Fill the card vertically */
+        height: 100%;
+
+        /* Keep the image nicely cropped */
+        object-fit: cover;
+
+        /* Remove unwanted spacing */
+        display: block;
+    }
+
+
+    /* =========================================================
+       🔄 7️⃣ BACK SIDE OF THE CARD
+       ========================================================= */
+
+    .flip-card-back {
+
+        /* IMPORTANT:
+           Rotate the BACK 180 degrees initially.
+           When the whole card flips, this side becomes visible.
+        */
+        transform: rotateY(180deg);
+
+
+        /* Center everything */
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        align-items: center;
+
+
+        /* Center the text */
+        text-align: center;
+
+
+        /* Space inside the card */
+        padding: 25px;
+
+
+        /* Text color */
+        color: white;
+
+
+        /* Krishna-style blue background */
+        background:
+            radial-gradient(
+                circle at center,
+                #174c78,
+                #020024
+            );
+
+
+        /* Golden border */
+        border: 3px solid #ffd700;
+
+
+        /* Golden glow */
+        box-shadow:
+            0 0 20px #ffd700,
+            0 15px 35px rgba(0,0,0,.4);
+    }
+
+
+    /* =========================================================
+       💙 8️⃣ BACKSIDE HEADING
+       ========================================================= */
+
+    .flip-card-back h2 {
+
+        /* Golden text */
+        color: #ffd700;
+
+        /* Heading size */
+        font-size: 25px;
+
+        /* Space below heading */
+        margin-bottom: 18px;
+
+
+        /* Golden glowing text */
+        text-shadow:
+            0 0 10px #ffd700,
+            0 0 20px #ff9800;
+    }
+
+
+    /* =========================================================
+       🦚 9️⃣ BACKSIDE MESSAGE
+       ========================================================= */
+
+    .flip-card-back p {
+
+        /* Text size */
+        font-size: 16px;
+
+        /* Space between lines */
+        line-height: 1.6;
+
+        /* Space around paragraph */
+        margin: 8px;
+    }
+
+
+    /* =========================================================
+       ✨ 🔟 "CLICK AGAIN" TEXT
+       ========================================================= */
+
+    .flip-card-back small {
+
+        /* Space above the text */
+        margin-top: 15px;
+
+        /* Light blue color */
+        color: #a9eeee;
+    }
+
+
+    /* =========================================================
+       END OF FLIP CARD CSS
+       ========================================================= */
+
+
+
+  </style>
+</head>
+
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <main class="container">
+    <div class="om">🪷 ॐ 🪷</div>
+
+    <h1>Ｈａｒｅ ｋｒｉｓｈｎａ 💙</h1>
+
+    <p class="subtitle">
+      ✨ May Lord Krishna fill your life with love, happiness and peace 
+    </p>
+
+    <!-- FLIP CARD -->
+   <div class="photos">
+
+    <!-- Main card area -->
+    <div class="card-area">
+
+        <!-- =========================================
+             LEFT CLICK MESSAGE
+             ========================================= -->
+
+        <div class="click-hint left-hint">
+            <span></span>
+            <div>CLICK<br>HERE</div>
+        </div>  
+<div class="flip-card" onclick="flipCardAndPlayMusic()">
+    <div class="flip-card-inner">
+
+        <!-- FRONT -->
+        <div class="flip-card-front">
+            <img src="krishna.jpg" alt="Lord Krishna">
+        </div>
+
+        <!-- BACK -->
+        <div class="flip-card-back">
+            <h2>💙 Hare Krishna 💙</h2>
+            <p>
+                May Lord Krishna bless you with
+                happiness, peace, love and success.
+            </p>
+
+            <p class="back-message">
+                🌸 Click again to go back 🌸
+            </p>
+        </div>
+
+    </div>
+</div>
+ <!-- =========================================
+             RIGHT CLICK MESSAGE
+             ========================================= -->
+
+        <div class="click-hint right-hint">
+            <div>CLICK<br>HERE</div>
+            <span></span>
+        </div>
+
+    </div>
+
+</div>
+    <div class="message">
+      🦚 Dear <b>My dear Best Friend 
+        happy birthday!!
+      </b> 🦚
+      <br><br>
+      May Shri Krishna always guide you,
+      protect you and fill your journey with
+      beautiful moments, endless happiness and success.
+      <br><br>
+      You are a very special part of my life. 💙
+      <br>
+      🌸 Radhe Radhe 🌸
+    </div>
+
+    
+
+    <audio id="music" loop>
+      <source src="Krishna.mp3" type="audio/mpeg">
+    </audio>
+
+    <footer>
+      🦚 Made with 💙 & Krishna's blessings 🪈
+    </footer>
+  </main>
+
+  <script>
+    // Create glowing stars
+    const stars = document.getElementById("stars");
+
+    for (let i = 0; i < 70; i++) {
+      const star = document.createElement("span");
+      star.className = "star";
+
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.animationDelay = Math.random() * 2 + "s";
+
+      stars.appendChild(star);
+    }
+
+    // Falling Krishna-themed decorations
+    function createFeather() {
+      const item = document.createElement("div");
+      item.className = "feather";
+
+      const symbols = ["🦚", "🌸", "✨", "🪷"];
+      item.innerHTML =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+      item.style.left = Math.random() * 100 + "vw";
+      item.style.animationDuration =
+        (5 + Math.random() * 6) + "s";
+
+      document.body.appendChild(item);
+
+      setTimeout(() => {
+        item.remove();
+      }, 11000);
+    }
+
+    setInterval(createFeather, 700);
+
+    // Music
+    
+ const music = document.getElementById("music");
+
+
+    /* =====================================================
+       🦚 FLIP CARD + PLAY MUSIC
+       
+       This function runs when the user clicks Krishna.
+       ===================================================== */
+
+    function flipCardAndPlayMusic() {
+
+        /* ---------------------------------------------
+           1️⃣ FLIP THE CARD
+           
+           Add/remove the "flipped" class.
+           --------------------------------------------- */
+
+        const card = document.querySelector(".flip-card");
+
+        card.classList.toggle("flipped");
+
+
+        /* ---------------------------------------------
+           2️⃣ START THE MUSIC
+           
+           Because this code runs directly from the
+           user's click, the browser allows the music.
+           --------------------------------------------- */
+
+        music.play();
+
+    }
+
+  </script>
+
+</body>
+</html>
